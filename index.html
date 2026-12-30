@@ -25,21 +25,21 @@ button,select{font:inherit;color:inherit;cursor:pointer}select{font-size:16px}
 <body>
 
 <style>
-.hero{padding:30px 0 4px}
-.hero h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.01em}
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.01em}
 .hero p{max-width:62ch;color:var(--mute);margin:8px 0 0}
-.tabs{display:inline-flex;gap:4px;margin:16px 0 12px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--rule)}
+.tabs{display:inline-flex;gap:4px;margin:20px 0 14px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--rule)}
 .tab{border:0;background:transparent;border-radius:999px;padding:8px 20px;min-height:44px;font-weight:600;color:var(--mute)}
 .tab[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:0;border-radius:999px;padding:6px 11px;min-height:40px;background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.chip{border:1px solid var(--rule);border-radius:999px;padding:6px 13px;min-height:40px;background:var(--panel);color:var(--ink);display:inline-flex;align-items:center;gap:7px;font-size:14px}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
-.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c,var(--ink)) 12%,var(--panel));font-weight:600}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c,var(--ink)) 14%,var(--panel));border-color:var(--c,var(--ink));font-weight:600}
 </style>
 <header class="hero">
  <div class="wrap">
   <h1>Atlas zkratek organizace vědění</h1>
-  <p>Klikni na zkratku. Šipkami ← → listuješ.</p>
+  <p>Klikni na dlaždici. Uvidíš, čemu se ta věc podobá v běžném životě, jak doopravdy vypadá a často si ji můžeš i vyzkoušet. Šipkami ← → listuješ.</p>
   <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="ex">Prozkoumat</button><button class="tab" role="tab" aria-selected="false" data-t="qz">Kvíz</button></div>
   <div class="chips" id="chips"></div>
  </div>
@@ -48,34 +48,34 @@ button,select{font:inherit;color:inherit;cursor:pointer}select{font-size:16px}
 <style>
 .ex{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:14px 0 40px}
 @media(min-width:1000px){.ex{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}.det{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto}}
-.tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px;align-content:start}
-.tile{border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;padding:10px 12px;min-height:48px;display:flex;align-items:center;gap:8px;transition:background .12s}
-.tile:hover{background:color-mix(in srgb,var(--c) 10%,var(--panel))}
-.tile b{font:600 15px/1.15 "Space Grotesk",sans-serif;color:var(--ink)}
-.tile::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
-
-
-
-.tile.on{background:color-mix(in srgb,var(--c) 16%,var(--panel))}.tile.on b{font-weight:700}
-
+.tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;align-content:start}
+.tile{border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 9%,var(--panel));color:var(--ink);text-align:left;padding:9px 10px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s,background .12s;position:relative}
+.tile:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 16%,var(--panel))}
+.tile b{font:700 17px/1.05 "Space Grotesk",sans-serif;color:color-mix(in srgb,var(--c) 80%,var(--ink));overflow-wrap:anywhere}
+.tile b.l{font-size:14px;overflow-wrap:normal;word-break:normal}
+.tile span{font-size:10.5px;line-height:1.25;color:var(--mute)}
+.tile small{font-size:10px;color:var(--mute);display:flex;justify-content:space-between}
+.tile.on{background:var(--c);border-color:var(--c)}.tile.on b,.tile.on span,.tile.on small{color:#fff}
+.tile .star{width:7px;height:7px;border-radius:50%;background:var(--c);display:inline-block}.tile.on .star{background:#fff}
 .leg{grid-column:1/-1;font-size:12.5px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-top:4px}
-.det{background:var(--panel);border-radius:16px;border:1px solid var(--rule);overflow:hidden;scroll-margin-top:10px}
-.dh{padding:22px 22px 4px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
-.dh h2{font-size:clamp(32px,4.4vw,42px)}
+.det{background:var(--panel);border-radius:18px;border:1px solid var(--rule);box-shadow:0 6px 24px rgba(30,40,70,.06);overflow:hidden;scroll-margin-top:10px}
+.dh{background:color-mix(in srgb,var(--c) 10%,var(--panel));padding:20px 20px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.dh h2{font-size:clamp(34px,5vw,46px);color:color-mix(in srgb,var(--c) 85%,var(--ink))}
 .dh p{margin:6px 0 0;color:var(--mute)}
-.dh .fam{font-size:13px;margin:0 0 6px;color:var(--c)}
-.nav{display:flex;gap:6px}.nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:18px}
-.db{padding:12px 22px 24px;display:flex;flex-direction:column;gap:22px}
-.what{font-size:17px;margin:0;max-width:62ch}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px}
-.blk{padding:0;background:none;border:0}
-.blk h3{font:600 13px Inter;color:var(--mute);margin:0 0 8px;display:flex;align-items:center;gap:6px}
-.blk h3 i{font-style:normal;color:var(--ink)}.blk h3 i::after{content:" ·";color:var(--mute)}.blk h3 i:only-child::after{content:""}
-.an{background:none}
-.an p{margin:8px 0 0;font-size:14.5px;color:var(--mute)}
-.exm{background:none}.exm h3{margin-bottom:6px}.exm p{margin:0;font-size:15.5px}
-.try{border-top:1px solid var(--rule);padding-top:18px}
-.hook{margin:0;font-size:14.5px;padding:0 0 0 12px;border-left:2px solid var(--c);color:var(--mute)}
+.dh .fam{font-size:13px;margin:0 0 6px}
+.nav{display:flex;gap:6px}.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:18px}
+.db{padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px}
+.what{font-size:17px;margin:0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.blk{border-radius:14px;padding:14px;background:var(--soft);border:0}
+.blk h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.blk h3 i{white-space:nowrap;flex:none;font-style:normal;font-size:11px;font-family:Inter;background:color-mix(in srgb,var(--c) 15%,var(--panel));color:color-mix(in srgb,var(--c) 80%,var(--ink));border-radius:999px;padding:2px 8px}
+.an{background:color-mix(in srgb,#ffd43b 16%,var(--panel))}
+.an h3 i{background:#ffe066;color:#5c4400}
+.an p{margin:10px 0 0;font-size:14.5px}
+.exm{background:color-mix(in srgb,var(--c) 7%,var(--panel))}.exm h3{margin-bottom:6px}.exm p{margin:0;font-size:15.5px}
+.try{border:1px solid color-mix(in srgb,var(--c) 35%,var(--rule));background:var(--panel)}
+.hook{margin:0;font-size:15px;padding:12px 14px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--panel));border-radius:0 10px 10px 0}
 .k{font-size:12.5px;color:var(--mute)}
 </style>
 <main class="wrap" id="exView">
@@ -87,7 +87,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}select{font-size:16px}
 
 <style>
 #qzView{padding:10px 18px 50px}
-.qz{max-width:720px;margin:0 auto;background:var(--panel);border-radius:16px;border:1px solid var(--rule);overflow:hidden}
+.qz{max-width:760px;margin:0 auto;background:var(--panel);border-radius:18px;border:1px solid var(--rule);box-shadow:0 6px 24px rgba(30,40,70,.06);overflow:hidden}
 .qtop{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--rule);gap:10px;flex-wrap:wrap}
 .qtop b{font:700 22px "Space Grotesk"}
 .qbar{height:8px;background:var(--soft);border-radius:4px;flex:1 1 140px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
@@ -200,7 +200,7 @@ summary b{color:var(--c)}
 .trip{font-size:13px}.trip div{padding:5px 8px;border-radius:6px;transition:background .3s;font-family:ui-monospace,monospace}.trip div.hl{background:color-mix(in srgb,var(--c) 25%,var(--panel))}
 </style>
 
-<footer class="wrap">Ukázky a čísla záznamů jsou ilustrační a zjednodušené, kromě příkladů převzatých z přednášek (DOI 10.1000/182, ORCID 0000-0002-1825-0097, ISNI 0000 0001 2103 2683, ROR 05xpvk416, Wikidata Q173846, MDT a LCSH příklady). </footer>
+<footer class="wrap">Ukázky a čísla záznamů jsou ilustrační a zjednodušené, kromě příkladů převzatých z přednášek (DOI 10.1000/182, ORCID 0000-0002-1825-0097, ISNI 0000 0001 2103 2683, ROR 05xpvk416, Wikidata Q173846, MDT a LCSH příklady). Tečka na dlaždici = dá se vyzkoušet.</footer>
 
 <script>
 {
@@ -474,7 +474,7 @@ const list=()=>C.filter(c=>cur==='all'||c.f===cur);
 const chips=document.getElementById('chips'),tbl=document.getElementById('tbl'),det=document.getElementById('det');
 chips.innerHTML=`<button class="chip" data-f="all" aria-pressed="true"><i></i>Vše (${C.length})</button>`+Object.keys(F).map(k=>`<button class="chip" data-f="${k}" style="--c:var(--${k})" aria-pressed="false"><i></i>${F[k]}</button>`).join('');
 const short=n=>n.split('(')[0].split('→')[0].split(',')[0].trim();
-function drawTable(){const L=list();tbl.innerHTML=L.map((c,i)=>`<button class="tile${i===idx?' on':''}" style="--c:var(--${c.f})" data-i="${i}" title="${c.n}"><b>${c.a}</b></button>`).join('')}
+function drawTable(){const L=list();tbl.innerHTML=L.map((c,i)=>`<button class="tile${i===idx?' on':''}" style="--c:var(--${c.f})" data-i="${i}"><small><span></span>${c.x?'<i class="star" title="dá se vyzkoušet"></i>':''}</small><b class="${c.a.length>7?'l':''}">${c.a}</b><span>${short(c.n)}</span></button>`).join('')+'<div class="leg"><i class="star"></i> dá se vyzkoušet</div>'}
 function show(i,scroll){const L=list();idx=(i+L.length)%L.length;const c=L[idx];det.style.setProperty('--c',`var(--${c.f})`);
  det.innerHTML=`<div class="dh"><div><p class="fam">${F[c.f]} · kapitola ${c.k}</p><h2>${c.a}</h2><p>${c.n}</p></div><div class="nav"><button data-n="-1" aria-label="Předchozí">←</button><button data-n="1" aria-label="Další">→</button></div></div><div class="db"><p class="what">${c.w}</p><div class="blk exm"><h3><i>Příklad</i></h3><p>${EX[c.a]}</p></div><div class="duo">${c.an?`<div class="blk an"><h3><i>Jako v životě</i>${c.an.t}</h3>${c.an.v}<p>${c.an.d}</p></div>`:''}<div class="blk"><h3><i>Doopravdy</i>Jak to vypadá</h3>${c.s}</div></div>${c.x?`<div class="blk try"><h3><i>Zkus si</i></h3><div class="wd" data-w>${W[c.x].h()}</div></div>`:''}<p class="hook">${c.h}</p></div>`;
  if(c.x)W[c.x].i($(det,'[data-w]'));
